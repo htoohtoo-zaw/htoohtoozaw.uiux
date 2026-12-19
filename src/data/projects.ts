@@ -2,6 +2,7 @@ export type Photo = {
   src: string;
   alt: string;
   caption?: string;
+  portrait?: boolean;
   srcSet?: string;
   width?: "full" | "container";
 };
@@ -122,8 +123,99 @@ function template(number: string): Project {
     ],
   };
 }
-export const projects: Project[] = [
-  template("01"),
-  template("02"),
-  template("03"),
-];
+// Replace the placeholder with the original asset when available.
+function screen(caption: string, alt: string): Photo {
+  return { ...placeholder("[" + caption + "]"), portrait: true, caption, alt };
+}
+
+const quickMart: Project = {
+  slug: "quickmart",
+  title: "QuickMart",
+  featured: true,
+  summary:
+    "A convenience store app for browsing deals, managing a cart and tracking loyalty points.",
+  tags: ["Mobile app", "E-commerce"],
+  year: "[Year]",
+  meta: {
+    role: "UI/UX Designer",
+    timeline: "[Timeline]",
+    tools: ["[Tools]"],
+    platform: "Mobile",
+  },
+  cover: screen(
+    "Home",
+    "QuickMart home with product search, category shortcuts and discounted items",
+  ),
+  blocks: [
+    {
+      type: "text",
+      heading: "From promotions to cart",
+      body: "The store feed pairs Burmese announcements with product offers. Shoppers can compare sale prices and remaining stock, then adjust quantities and apply points in the cart.",
+    },
+    {
+      type: "image-grid",
+      columns: 3,
+      images: [
+        screen(
+          "Store feed",
+          "QuickMart promotion with Burmese text, product photos and comments",
+        ),
+        screen(
+          "Discount items",
+          "Two-column product grid with original prices, discounts and stock counts",
+        ),
+        screen(
+          "Shopping cart",
+          "Cart with quantity controls, points and the checkout total in MMK",
+        ),
+      ],
+    },
+    {
+      type: "text",
+      heading: "Membership and rewards",
+      body: "The membership card shows progress toward the next tier. The points history separates earned, redeemed and expired points.",
+    },
+    {
+      type: "image-grid",
+      columns: 3,
+      images: [
+        screen(
+          "Membership",
+          "Silver membership card with purchase totals, points and tier progress",
+        ),
+        screen(
+          "Point history",
+          "Filtered list of purchases and welcome points with dates",
+        ),
+        screen(
+          "Account",
+          "Account settings with order history, wish list and language preferences",
+        ),
+      ],
+    },
+    {
+      type: "text",
+      heading: "Account recovery",
+      body: "The sign-in screen links to password recovery. Shoppers enter an email address and then a six-digit code, with a countdown showing when they can request another.",
+    },
+    {
+      type: "image-grid",
+      columns: 3,
+      images: [
+        screen(
+          "Sign in",
+          "QuickMart sign-in form with email, password and registration link",
+        ),
+        screen(
+          "Forgot password",
+          "Email field for requesting a password recovery code",
+        ),
+        screen(
+          "Verification",
+          "Six verification code fields with a resend timer",
+        ),
+      ],
+    },
+  ],
+};
+export const projects: Project[] = [quickMart, template("02"), template("03")];

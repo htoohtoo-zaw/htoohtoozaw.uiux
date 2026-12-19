@@ -645,3 +645,29 @@ img {
     }
   }
 }
+
+/* Preserve the complete phone frame in portrait galleries. */
+article > figure .portrait,
+.card .portrait {
+  aspect-ratio: 16 / 10;
+  padding: 3%;
+}
+.grid .portrait {
+  aspect-ratio: 1 / 2;
+  padding: 5%;
+}
+figure .portrait img,
+.card .portrait img {
+  position: absolute;
+  inset: 4%;
+  width: 92%;
+  height: 92%;
+  object-fit: contain;
+  aspect-ratio: auto;
+}
+@media (max-width: 767px) {
+  article > figure .portrait,
+  .card .portrait {
+    aspect-ratio: 4/5;
+  }
+}

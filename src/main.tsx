@@ -123,17 +123,25 @@ const images = JSON.parse(
 );
 function Picture({ photo, eager = false }: { photo: Photo; eager?: boolean }) {
   return (
-    <span className="picture">
+    <span className={photo.portrait ? "picture portrait" : "picture"}>
       <img
         src={photo.src}
-        alt={photo.alt}
+        alt={
+          photo.srcSet?.includes("placeholder-") && photo.portrait
+            ? "[" + photo.caption + "]"
+            : photo.alt
+        }
         width={images[photo.src]?.width}
         height={images[photo.src]?.height}
         srcSet={photo.srcSet ?? images[photo.src]?.srcSet}
         sizes="(max-width: 1200px) 100vw, 1200px"
         loading={eager ? "eager" : "lazy"}
       />
-      {photo.alt.startsWith("[") && <span aria-hidden="true">{photo.alt}</span>}
+      {photo.srcSet?.includes("placeholder-") && (
+        <span aria-hidden="true">
+          {photo.portrait ? "[" + photo.caption + "]" : photo.alt}
+        </span>
+      )}
     </span>
   );
 }
