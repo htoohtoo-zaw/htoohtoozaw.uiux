@@ -30,10 +30,15 @@ for (const project of projects) {
     if (srcSet) continue;
     const variants = [];
     for (const w of new Set([
-      Math.min(600, width),
+      Math.min(400, width),
+      Math.min(800, width),
       Math.min(1200, width),
       Math.min(2000, width),
     ])) {
+      if (w === width) {
+        variants.push(src + " " + w + "w");
+        continue;
+      }
       const path = src + "-" + w + ".webp";
       await input
         .clone()

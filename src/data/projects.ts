@@ -23,6 +23,7 @@ export interface Project {
   tags: string[];
   featured: boolean;
   cover: Photo;
+  previewSides?: [Photo, Photo];
   meta: {
     role: string;
     timeline: string;
@@ -123,10 +124,25 @@ function template(number: string): Project {
     ],
   };
 }
-// Replace the placeholder with the original asset when available.
-function screen(caption: string, alt: string): Photo {
-  return { ...placeholder("[" + caption + "]"), portrait: true, caption, alt };
+function screen(file: string, caption: string, alt: string): Photo {
+  return {
+    src: `/projects/quickmart/${file}.webp`,
+    portrait: true,
+    caption,
+    alt,
+  };
 }
+
+const discounts = screen(
+  "discount-items",
+  "Discount items",
+  "Two-column product grid with original prices, discounts and stock counts",
+);
+const cart = screen(
+  "my-cart",
+  "Shopping cart",
+  "Cart with quantity controls, points and the checkout total in MMK",
+);
 
 const quickMart: Project = {
   slug: "quickmart",
@@ -142,7 +158,9 @@ const quickMart: Project = {
     tools: ["[Tools]"],
     platform: "Mobile",
   },
+  previewSides: [discounts, cart],
   cover: screen(
+    "home",
     "Home",
     "QuickMart home with product search, category shortcuts and discounted items",
   ),
@@ -157,17 +175,12 @@ const quickMart: Project = {
       columns: 3,
       images: [
         screen(
+          "newfeed",
           "Store feed",
           "QuickMart promotion with Burmese text, product photos and comments",
         ),
-        screen(
-          "Discount items",
-          "Two-column product grid with original prices, discounts and stock counts",
-        ),
-        screen(
-          "Shopping cart",
-          "Cart with quantity controls, points and the checkout total in MMK",
-        ),
+        discounts,
+        cart,
       ],
     },
     {
@@ -180,14 +193,17 @@ const quickMart: Project = {
       columns: 3,
       images: [
         screen(
+          "point",
           "Membership",
           "Silver membership card with purchase totals, points and tier progress",
         ),
         screen(
+          "point-history",
           "Point history",
           "Filtered list of purchases and welcome points with dates",
         ),
         screen(
+          "account",
           "Account",
           "Account settings with order history, wish list and language preferences",
         ),
@@ -195,23 +211,38 @@ const quickMart: Project = {
     },
     {
       type: "text",
-      heading: "Account recovery",
+      heading: "Sign-in and verification",
+      body: "The sign-in form offers a registration link for new customers. Email verification uses six separate fields and a resend timer.",
+    },
+    {
+      type: "image-grid",
+      columns: 2,
+      images: [
+        screen("sign-in", "Sign in", "QuickMart email and password form"),
+        screen(
+          "verification",
+          "Email verification",
+          "Six fields for entering the code sent by email",
+        ),
+      ],
+    },
+    {
+      type: "text",
+      heading: "Password recovery",
       body: "The sign-in screen links to password recovery. Shoppers enter an email address and then a six-digit code, with a countdown showing when they can request another.",
     },
     {
       type: "image-grid",
-      columns: 3,
+      columns: 2,
       images: [
         screen(
-          "Sign in",
-          "QuickMart sign-in form with email, password and registration link",
-        ),
-        screen(
+          "forgot-password",
           "Forgot password",
           "Email field for requesting a password recovery code",
         ),
         screen(
-          "Verification",
+          "password-reset-verification",
+          "Password reset verification",
           "Six verification code fields with a resend timer",
         ),
       ],

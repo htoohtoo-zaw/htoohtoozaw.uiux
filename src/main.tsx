@@ -126,22 +126,14 @@ function Picture({ photo, eager = false }: { photo: Photo; eager?: boolean }) {
     <span className={photo.portrait ? "picture portrait" : "picture"}>
       <img
         src={photo.src}
-        alt={
-          photo.srcSet?.includes("placeholder-") && photo.portrait
-            ? "[" + photo.caption + "]"
-            : photo.alt
-        }
+        alt={photo.alt}
         width={images[photo.src]?.width}
         height={images[photo.src]?.height}
         srcSet={photo.srcSet ?? images[photo.src]?.srcSet}
         sizes="(max-width: 1200px) 100vw, 1200px"
         loading={eager ? "eager" : "lazy"}
       />
-      {photo.srcSet?.includes("placeholder-") && (
-        <span aria-hidden="true">
-          {photo.portrait ? "[" + photo.caption + "]" : photo.alt}
-        </span>
-      )}
+      {photo.alt.startsWith("[") && <span aria-hidden="true">{photo.alt}</span>}
     </span>
   );
 }
@@ -193,7 +185,17 @@ function Home() {
                 key={p.slug}
                 href={"/projects/" + p.slug + "/"}
               >
-                <Picture photo={p.cover} eager={!i} />
+                {p.previewSides ? (
+                  <span className="screen-preview">
+                    {[p.previewSides[0], p.cover, p.previewSides[1]].map(
+                      (photo) => (
+                        <Picture key={photo.src} photo={photo} eager={!i} />
+                      ),
+                    )}
+                  </span>
+                ) : (
+                  <Picture photo={p.cover} eager={!i} />
+                )}
                 <h3>{p.title}</h3>
                 <p>{p.summary}</p>
                 <div className="row">
