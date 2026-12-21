@@ -199,13 +199,11 @@ function Home() {
                 key={p.slug}
                 href={"/projects/" + p.slug + "/"}
               >
-                {p.previewSides ? (
+                {p.preview ? (
                   <span className="screen-preview">
-                    {[p.previewSides[0], p.cover, p.previewSides[1]].map(
-                      (photo) => (
-                        <Picture key={photo.src} photo={photo} eager={!i} />
-                      ),
-                    )}
+                    {p.preview.map((photo) => (
+                      <Picture key={photo.src} photo={photo} eager={!i} />
+                    ))}
                   </span>
                 ) : (
                   <Picture photo={p.cover} eager={!i} />

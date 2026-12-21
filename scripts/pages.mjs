@@ -17,6 +17,7 @@ for (const project of projects) {
     throw Error("Use lowercase kebab-case project slugs");
   const photos = [
     project.cover,
+    ...(project.preview ?? []),
     ...project.blocks.flatMap((b) =>
       b.type === "image" ? [b] : b.type === "image-grid" ? b.images : [],
     ),

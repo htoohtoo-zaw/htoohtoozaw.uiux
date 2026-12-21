@@ -31,7 +31,7 @@ export interface Project {
   tags: string[];
   featured: boolean;
   cover: Photo;
-  previewSides?: [Photo, Photo];
+  preview?: [Photo, Photo, Photo];
   meta: {
     role: string;
     timeline: string;
@@ -152,6 +152,12 @@ const cart = screen(
   "Cart with quantity controls, points and the checkout total in MMK",
 );
 
+const quickMartHome = screen(
+  "home",
+  "Home",
+  "QuickMart home with product search, category shortcuts and discounted items",
+);
+
 const quickMart: Project = {
   slug: "quickmart",
   title: "QuickMart",
@@ -166,12 +172,8 @@ const quickMart: Project = {
     tools: ["[Tools]"],
     platform: "Mobile",
   },
-  previewSides: [discounts, cart],
-  cover: screen(
-    "home",
-    "Home",
-    "QuickMart home with product search, category shortcuts and discounted items",
-  ),
+  preview: [discounts, quickMartHome, cart],
+  cover: quickMartHome,
   blocks: [
     {
       type: "text",
@@ -270,6 +272,23 @@ const suSee: Project = {
     "A mobile library for saving posts, videos and articles from different apps and finding them again by topic.",
   year: "[Year]",
   tags: ["Mobile app", "Productivity"],
+  preview: [
+    {
+      src: "/projects/susee/onboarding1.webp",
+      portrait: true,
+      alt: "SuSee onboarding with a magnifying glass over saved documents",
+    },
+    {
+      src: "/projects/susee/home.webp",
+      portrait: true,
+      alt: "SuSee home with recent saves and topic collections",
+    },
+    {
+      src: "/projects/susee/explore.webp",
+      portrait: true,
+      alt: "Explore with search and shortcuts to four platforms",
+    },
+  ],
   cover: {
     src: "/projects/susee/cover.webp",
     alt: "SuSee onboarding, saved posts and search on three phones against a yellow background",
