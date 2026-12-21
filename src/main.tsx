@@ -1,3 +1,7 @@
+import "@fontsource/poppins/latin-400.css";
+import "@fontsource/poppins/latin-700.css";
+import "@fontsource/noto-sans-myanmar/myanmar-400.css";
+import "@fontsource/noto-sans-myanmar/myanmar-700.css";
 import { About, Contact } from "./Sections";
 import { createRoot } from "react-dom/client";
 import { useEffect, useRef, useState } from "react";
@@ -310,6 +314,35 @@ function ProjectBody({ project }: { project: Project }) {
   }
   function render(b: Block) {
     switch (b.type) {
+      case "style-guide":
+        return (
+          <details className="guide">
+            <summary>{b.heading}</summary>
+            <h3>{b.typeLabel}</h3>
+            {b.fonts.map((f) => (
+              <div key={f.name} className="specimen">
+                <strong>{f.name}</strong>
+                <span lang={f.lang} style={{ fontFamily: f.name }}>
+                  <strong>{f.sample}</strong> {f.sample}
+                </span>
+              </div>
+            ))}
+            <h3>{b.colorLabel}</h3>
+            {b.palette.map((row) => (
+              <div key={row.name} className="palette">
+                <strong>{row.name}</strong>
+                <div>
+                  {row.colors.map((color) => (
+                    <span key={color}>
+                      <span style={{ backgroundColor: color }} />
+                      {color}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </details>
+        );
       case "text":
         return (
           <>

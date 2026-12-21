@@ -699,3 +699,66 @@ figure .portrait img,
 .card:nth-child(2):last-child {
   grid-column: 1 / -1;
 }
+.block:has(.guide) {
+  max-width: 960px;
+}
+.guide summary {
+  cursor: pointer;
+  padding: 14px 0;
+  font-weight: 600;
+  border-block: 1px solid var(--line);
+}
+.guide h3 {
+  border-left: 6px solid #fce600;
+  padding-left: 14px;
+  margin: 48px 0 24px;
+}
+.guide strong {
+  color: inherit;
+  font-weight: 700;
+  margin: 0;
+  justify-content: start;
+}
+.specimen,
+.palette {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  margin: 16px 0;
+  font-size: clamp(18px, 2vw, 28px);
+}
+.specimen span {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  line-height: 2;
+}
+.palette > div {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+.palette span {
+  text-align: center;
+  font:
+    clamp(10px, 1.4vw, 15px)/1.6 "Inter Variable",
+    sans-serif;
+}
+.palette span span {
+  display: block;
+  width: 80%;
+  aspect-ratio: 1;
+  margin: 0 auto 8px;
+  border-radius: 12%;
+}
+@media (max-width: 767px) {
+  .specimen,
+  .palette {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .specimen span {
+    justify-content: start;
+    gap: 24px;
+  }
+}

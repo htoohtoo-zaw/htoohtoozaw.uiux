@@ -7,6 +7,14 @@ export type Photo = {
   width?: "full" | "container";
 };
 export type Block =
+  | {
+      type: "style-guide";
+      heading: string;
+      typeLabel: string;
+      colorLabel: string;
+      fonts: { name: string; lang: string; sample: string }[];
+      palette: { name: string; colors: string[] }[];
+    }
   | { type: "text"; heading?: string; body: string }
   | ({ type: "image" } & Photo)
   | { type: "image-grid"; columns: 2 | 3; images: Photo[] }
@@ -350,6 +358,44 @@ const suSee: Project = {
       "Information architecture connecting the home screen to collections, favorites and profile",
     ),
     slide("flow", "User flow showing decisions and paths through the app"),
+    {
+      type: "text",
+      heading: "Paper wireframes",
+      body: "The first paper sketches explored six mobile layouts. Home pairs recent saves with collection cards, while Explore puts search above a grid of sources. A small dialog lets people add a link without leaving the current screen.\n\nThe other sketches map out collection editing, filtering favorites and onboarding.",
+    },
+    slide(
+      "wireframe",
+      "Two photographs of pencil sketches for SuSee’s home, search, link entry, collections, favorites and onboarding screens",
+    ),
+    {
+      type: "text",
+      heading: "Style guide",
+      body: "SuSee pairs Noto Sans Myanmar with Poppins for Burmese and English text.",
+    },
+    slide(
+      "style-guide",
+      "SuSee type samples and color scales from pale yellow to #FCE600 and light gray to #7E7B7B",
+    ),
+    {
+      type: "style-guide",
+      heading: "View font samples and color codes",
+      typeLabel: "Typefaces",
+      colorLabel: "Color palette",
+      fonts: [
+        { name: "Noto Sans Myanmar", lang: "my", sample: "မင်္ဂလာပါ" },
+        { name: "Poppins", lang: "en", sample: "Hello" },
+      ],
+      palette: [
+        {
+          name: "Primary",
+          colors: ["#FFFFA8", "#FFFB90", "#FFF25D", "#FFEE3E", "#FCE600"],
+        },
+        {
+          name: "Neutral",
+          colors: ["#F3F3F3", "#E8E7E7", "#DCDBDB", "#C6C3C3", "#7E7B7B"],
+        },
+      ],
+    },
     {
       type: "text",
       heading: "Visual identity and final screens",
