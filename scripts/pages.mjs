@@ -33,7 +33,7 @@ for (const project of projects) {
       Math.min(400, width),
       Math.min(800, width),
       Math.min(1200, width),
-      Math.min(2000, width),
+      width,
     ])) {
       if (w === width) {
         variants.push(src + " " + w + "w");

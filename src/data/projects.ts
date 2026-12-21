@@ -249,4 +249,125 @@ const quickMart: Project = {
     },
   ],
 };
-export const projects: Project[] = [quickMart, template("02"), template("03")];
+
+function slide(file: string, alt: string): Block {
+  return { type: "image", src: `/projects/susee/${file}.webp`, alt };
+}
+
+const suSee: Project = {
+  slug: "susee",
+  title: "SuSee",
+  featured: true,
+  summary:
+    "A mobile library for saving posts, videos and articles from different apps and finding them again by topic.",
+  year: "[Year]",
+  tags: ["Mobile app", "Productivity"],
+  cover: {
+    src: "/projects/susee/cover.webp",
+    alt: "SuSee onboarding, saved posts and search on three phones against a yellow background",
+  },
+  meta: {
+    role: "UI/UX Designer",
+    timeline: "May 1 – May 20",
+    tools: ["Figma", "Jira"],
+    platform: "Mobile",
+  },
+  blocks: [
+    slide(
+      "overview",
+      "Project overview in Burmese with the saved content screen, designer role, tools and schedule",
+    ),
+    {
+      type: "text",
+      heading: "Where did I save that tutorial?",
+      body: "A student remembers a design tip but can’t recall whether it came from an Instagram reel, a Facebook post or a Medium article. Finding it again means checking several apps.\n\nSuSee brings those references together for students, researchers and content creators. The goal is to let people start with the subject they remember.",
+    },
+    slide(
+      "goals",
+      "Problem, goals and intended users for a cross-platform content library",
+    ),
+    {
+      type: "text",
+      heading: "Design process",
+      body: "The project followed the Double Diamond model.",
+    },
+    {
+      type: "list",
+      ordered: true,
+      items: [
+        "Discover how people save useful material across platforms.",
+        "Define the difficulty of finding a saved item when its source is forgotten.",
+        "Develop ways to browse by topic and recognize items visually.",
+        "Deliver mobile screens for onboarding, browsing collections and exploring sources.",
+      ],
+    },
+    slide(
+      "process",
+      "Double Diamond diagram showing discovery, definition, development and delivery",
+    ),
+    {
+      type: "text",
+      heading: "Empathy mapping",
+      body: "The interviews informed an empathy map and a persona, Min Thu, a 20-year-old IT student in Yangon. He collects references while studying and wants to find them again without retracing his steps.",
+    },
+    {
+      type: "list",
+      items: [
+        "Says he wants to keep related articles, posts and tutorials together.",
+        "Thinks about where a reference was saved and how to share a collection with his team.",
+        "Takes screenshots, bookmarks posts and copies links into Notion.",
+        "Feels frustrated when a useful reference gets buried among unrelated saves.",
+      ],
+    },
+    slide(
+      "persona",
+      "Burmese empathy map and profile of Min Thu, an IT student in Yangon",
+    ),
+    {
+      type: "text",
+      heading: "Competitor analysis",
+      body: "The comparison examined how three tools handled saving, organizing and revisiting content at the time of the research.",
+    },
+    {
+      type: "list",
+      items: [
+        "Pocket supported tags and offline reading. The review identified gaps in visual organization and saving directly from Instagram or Facebook.",
+        "Raindrop.io organized links into collections across devices. Native content such as reels was harder to capture.",
+        "Instagram Saved made it easy to save posts inside Instagram. Its folders kept those posts separate from references on other platforms.",
+      ],
+    },
+    slide(
+      "competitors",
+      "Comparison of Pocket, Raindrop.io and Instagram Saved by features and limitations",
+    ),
+    {
+      type: "text",
+      heading: "One library, two ways to browse",
+      body: "The home screen pairs recent saves with topic collections. Thumbnails and source labels help people recognize a post, while collections such as UI/UX bring related material together.\n\nFor someone who remembers the source, the discovery screen offers search and shortcuts to Facebook, LinkedIn, YouTube and Medium.",
+    },
+    slide(
+      "architecture",
+      "Information architecture connecting the home screen to collections, favorites and profile",
+    ),
+    slide("flow", "User flow showing decisions and paths through the app"),
+    {
+      type: "text",
+      heading: "Visual identity and final screens",
+      body: "The Burmese wordmark appears in black and yellow variations. The mobile interface uses yellow to mark the active tab and draw attention to primary actions.",
+    },
+    slide(
+      "logos",
+      "Four black and yellow variations of the Burmese SuSee wordmark",
+    ),
+    slide(
+      "screens",
+      "High-fidelity SuSee mobile screens from onboarding to collections and profile",
+    ),
+    slide(
+      "prototype",
+      "Prototype canvas showing the connections between mobile screens",
+    ),
+  ],
+};
+
+export const projects: Project[] = [quickMart, suSee];

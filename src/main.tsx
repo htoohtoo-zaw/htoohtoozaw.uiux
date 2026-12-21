@@ -121,7 +121,15 @@ function Artwork() {
 const images = JSON.parse(
   document.getElementById("images")?.textContent || "{}",
 );
-function Picture({ photo, eager = false }: { photo: Photo; eager?: boolean }) {
+function Picture({
+  photo,
+  eager = false,
+  expanded = false,
+}: {
+  photo: Photo;
+  eager?: boolean;
+  expanded?: boolean;
+}) {
   return (
     <span className={photo.portrait ? "picture portrait" : "picture"}>
       <img
@@ -130,7 +138,9 @@ function Picture({ photo, eager = false }: { photo: Photo; eager?: boolean }) {
         width={images[photo.src]?.width}
         height={images[photo.src]?.height}
         srcSet={photo.srcSet ?? images[photo.src]?.srcSet}
-        sizes="(max-width: 1200px) 100vw, 1200px"
+        sizes={
+          expanded ? "max(220vw, 1600px)" : "(max-width: 1200px) 100vw, 1200px"
+        }
         loading={eager ? "eager" : "lazy"}
       />
       {photo.alt.startsWith("[") && <span aria-hidden="true">{photo.alt}</span>}
@@ -273,7 +283,7 @@ function Gallery({
         className={zoom ? "canvas zoom" : "canvas"}
         onClick={() => setZoom(!zoom)}
       >
-        <Picture photo={photos[current]} eager />
+        <Picture photo={photos[current]} expanded={zoom} eager />
       </div>
     </dialog>
   );
