@@ -2,6 +2,11 @@ import { defineConfig } from "vite";
 
 // Match directory redirects on static hosts before Vite's SPA fallback.
 export default defineConfig({
+  server: {
+    host: "0.0.0.0",
+    port: 3000,
+    allowedHosts: true,
+  },
   plugins: [
     {
       name: "case-study-directories",

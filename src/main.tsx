@@ -95,30 +95,27 @@ function Header() {
   );
 }
 
-// A stack of circular outlines follows a twisted loop.
-function Artwork() {
+const heroPhoto = {
+  src: "/assets/aistudio/hero-comic-cutout.webp",
+  width: 804,
+  height: 1425,
+};
+
+function HeroPhoto() {
+  const cleanName = s.name.replace(/^\[|\]$/g, "");
   return (
-    <svg className="art" viewBox="-260 -250 520 500" aria-hidden="true">
-      <circle cx="105" cy="-97" r="112" fill="var(--red)" />
-      <g
-        transform="rotate(-35)"
-        stroke="currentColor"
-        strokeWidth="1.25"
-        fill="none"
-      >
-        {Array.from({ length: 112 }, (_, i) => {
-          const t = (i * Math.PI) / 56;
-          return (
-            <ellipse
-              key={i}
-              rx={96 + 24 * Math.sin(2 * t)}
-              ry={36 + 18 * Math.cos(2 * t)}
-              transform={`translate(${148 * Math.cos(t)} ${108 * Math.sin(t)}) rotate(${(t * 180) / Math.PI + 32 * Math.sin(2 * t)})`}
-            />
-          );
-        })}
-      </g>
-    </svg>
+    <div className="hero-media">
+      <div className="hero-photo">
+        <img
+          src={heroPhoto.src}
+          alt={`${cleanName} — ${s.role}`}
+          width={heroPhoto.width}
+          height={heroPhoto.height}
+          loading="eager"
+          decoding="async"
+        />
+      </div>
+    </div>
   );
 }
 
@@ -183,7 +180,7 @@ function Home() {
             )}
           </div>
         </div>
-        <Artwork />
+        <HeroPhoto />
       </section>
       <section id="projects" className="wrap">
         <h2>
