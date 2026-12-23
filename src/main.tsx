@@ -1,4 +1,6 @@
 import "@fontsource/poppins/latin-400.css";
+import "@fontsource/poppins/latin-500.css";
+import "@fontsource/poppins/latin-600.css";
 import "@fontsource/poppins/latin-700.css";
 import "@fontsource/noto-sans-myanmar/myanmar-400.css";
 import "@fontsource/noto-sans-myanmar/myanmar-700.css";
@@ -30,7 +32,17 @@ import {
   type Photo,
   type Project,
 } from "./data/projects";
-import "@fontsource-variable/inter/index.css";
+import { motion, MotionConfig } from "framer-motion";
+import {
+  easeOutExpo,
+  HeroParallax,
+  Reveal,
+  ScrollProgress,
+  staggerContainer,
+  staggerItem,
+  TypingHeadline,
+  viewOnce,
+} from "./Motion";
 import "./style.css";
 
 function Header() {
@@ -91,20 +103,21 @@ function Header() {
           <nav>{links}</nav>
         </dialog>
       </div>
+      <ScrollProgress />
     </header>
   );
 }
 
 const heroPhoto = {
-  src: "/assets/aistudio/hero-comic-cutout.webp",
-  width: 804,
-  height: 1425,
+  src: "/assets/aistudio/hero-professional.webp",
+  width: 724,
+  height: 1393,
 };
 
 function HeroPhoto() {
   const cleanName = s.name.replace(/^\[|\]$/g, "");
   return (
-    <div className="hero-media">
+    <HeroParallax className="hero-media">
       <div className="hero-photo">
         <img
           src={heroPhoto.src}
@@ -115,7 +128,57 @@ function HeroPhoto() {
           decoding="async"
         />
       </div>
-    </div>
+    </HeroParallax>
+  );
+}
+
+function GooglePlayLogo() {
+  return (
+    <svg
+      className="play-store-logo"
+      viewBox="0 0 24 24"
+      width="32"
+      height="32"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        fill="#4285F4"
+        d="M3.61 1.814L13.793 12 3.61 22.186a1.45 1.45 0 0 1-.61-1.186V3c0-.465.23-.895.61-1.186z"
+      />
+      <path
+        fill="#34A853"
+        d="M17.226 8.567L5.066 1.663a1.43 1.43 0 0 0-1.456.151L13.793 12l3.433-3.433z"
+      />
+      <path
+        fill="#FBBC04"
+        d="M17.226 8.567L13.793 12l3.433 3.433 3.88-2.203a1.42 1.42 0 0 0 0-2.46l-3.88-2.203z"
+      />
+      <path
+        fill="#EA4335"
+        d="M3.61 22.186L13.793 12l3.433 3.433-12.16 6.904a1.43 1.43 0 0 1-1.456-.151z"
+      />
+    </svg>
+  );
+}
+
+function getPlayStoreUrl(project: Project): string | undefined {
+  const block = project.blocks.find((b) => b.type === "play-store");
+  return block?.type === "play-store" ? block.url : undefined;
+}
+
+function PlayStoreBadge({ url, title }: { url: string; title: string }) {
+  return (
+    <a
+      className="cover-store-badge"
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label={`Open ${title} on Google Play`}
+      title={`Open ${title} on Google Play`}
+    >
+      <GooglePlayLogo />
+    </a>
   );
 }
 
@@ -155,20 +218,30 @@ function Home() {
       {import.meta.env.DEV && <title>{s.name + " — " + s.role}</title>}
       {import.meta.env.DEV && <meta name="description" content={s.intro} />}
       <section className="hero wrap" id="hero">
-        <div>
-          <small>
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          animate="show"
+        >
+          <motion.small variants={staggerItem}>
             <b />
             {s.role}
-          </small>
-          <h1>{s.headline}</h1>
-          <p>{s.intro}</p>
-          <div className="row">
+          </motion.small>
+          <motion.h1 variants={staggerItem} aria-label={s.headline}>
+            <TypingHeadline text={s.headline} />
+          </motion.h1>
+          <motion.p variants={staggerItem}>{s.intro}</motion.p>
+          <motion.div className="row" variants={staggerItem}>
             <a className="btn" href="#projects">
               {s.work}
               <ArrowDown />
             </a>
             {s.cv ? (
-              <a className="btn outline" download href={s.cv}>
+              <a
+                className="btn outline"
+                download="HtooHtooZaw_UIUX_CV.pdf"
+                href={s.cv}
+              >
                 {s.download}
                 <Download />
               </a>
@@ -178,47 +251,68 @@ function Home() {
                 <Download />
               </button>
             )}
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
         <HeroPhoto />
       </section>
       <section id="projects" className="wrap">
-        <h2>
-          <em>01</em>
-          {s.selected}
-        </h2>
-        <div className="cards">
+        <Reveal>
+          <h2>
+            <em>01</em>
+            {s.selected}
+          </h2>
+        </Reveal>
+        <motion.div
+          className="cards"
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="show"
+          viewport={viewOnce}
+        >
           {projects
             .filter((p) => p.featured)
-            .map((p, i) => (
-              <a
-                className="card"
-                key={p.slug}
-                href={"/projects/" + p.slug + "/"}
-              >
-                {p.preview ? (
-                  <span className="screen-preview">
-                    {p.preview.map((photo) => (
-                      <Picture key={photo.src} photo={photo} eager={!i} />
-                    ))}
-                  </span>
-                ) : (
-                  <Picture photo={p.cover} eager={!i} />
-                )}
-                <h3>{p.title}</h3>
-                <p>{p.summary}</p>
-                <div className="row">
-                  {[...p.tags, p.year].map((tag) => (
-                    <small key={tag}>{tag}</small>
-                  ))}
-                  <strong>
-                    {s.study}
-                    <ArrowRight />
-                  </strong>
-                </div>
-              </a>
-            ))}
-        </div>
+            .map((p, i) => {
+              const playStoreUrl = getPlayStoreUrl(p);
+              const href = "/projects/" + p.slug + "/";
+              return (
+                <motion.div
+                  className="card"
+                  key={p.slug}
+                  variants={staggerItem}
+                >
+                  <div className="card-media">
+                    <a className="card-link" href={href} aria-label={p.title}>
+                      {p.preview ? (
+                        <span className="screen-preview">
+                          {p.preview.map((photo) => (
+                            <Picture key={photo.src} photo={photo} eager={!i} />
+                          ))}
+                        </span>
+                      ) : (
+                        <Picture photo={p.cover} eager={!i} />
+                      )}
+                    </a>
+                    {playStoreUrl && (
+                      <PlayStoreBadge url={playStoreUrl} title={p.title} />
+                    )}
+                  </div>
+                  <a className="card-body" href={href}>
+                    <h3>{p.title}</h3>
+                    <p>{p.summary}</p>
+                    <div className="row">
+                      {[...p.tags, p.year].filter(Boolean).map((tag) => (
+                        <small key={tag}>{tag}</small>
+                      ))}
+                      <strong>
+                        {s.study}
+                        <ArrowRight />
+                      </strong>
+                    </div>
+                  </a>
+                </motion.div>
+              );
+            })}
+        </motion.div>
       </section>
       <About />
     </>
@@ -388,6 +482,34 @@ function ProjectBody({ project }: { project: Project }) {
         return (
           <video controls preload="metadata" src={b.src} poster={b.poster} />
         );
+      case "play-store":
+        return (
+          <a
+            className="play-store-card"
+            href={b.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <span className="play-store-icon">
+              <GooglePlayLogo />
+            </span>
+            <span className="play-store-copy">
+              <span className="play-store-eyebrow">
+                {b.eyebrow ?? "Get it on"}
+              </span>
+              <span className="play-store-title">
+                {b.title ?? "Google Play"}
+              </span>
+              {b.description && (
+                <span className="play-store-desc">{b.description}</span>
+              )}
+            </span>
+            <span className="play-store-cta">
+              {b.cta ?? "Open app"}
+              <ArrowUpRight />
+            </span>
+          </a>
+        );
     }
   }
   const next = projects[(projects.indexOf(project) + 1) % projects.length];
@@ -397,24 +519,52 @@ function ProjectBody({ project }: { project: Project }) {
       {import.meta.env.DEV && (
         <meta name="description" content={project.summary} />
       )}
-      <a href="/#projects">
-        <ArrowLeft />
-        {s.back}
-      </a>
-      <h1>{project.title}</h1>
-      <p>{project.summary}</p>
-      {figure(project.cover)}
-      <dl>
-        {Object.entries(project.meta).map(
-          ([key, value]) =>
-            value && (
-              <div key={key}>
-                <dt>{s.meta[key as keyof typeof s.meta]}</dt>
-                <dd>{Array.isArray(value) ? value.join(", ") : value}</dd>
-              </div>
-            ),
-        )}
-      </dl>
+      <motion.div
+        initial={{ opacity: 0, y: 18 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.55, ease: easeOutExpo }}
+      >
+        <a href="/#projects">
+          <ArrowLeft />
+          {s.back}
+        </a>
+        <h1>{project.title}</h1>
+        <p>{project.summary}</p>
+      </motion.div>
+      <motion.div
+        initial={{ opacity: 0, y: 24 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.65, delay: 0.08, ease: easeOutExpo }}
+      >
+        {(() => {
+          const playStoreUrl = getPlayStoreUrl(project);
+          return playStoreUrl ? (
+            <div className="cover-frame">
+              {figure(project.cover)}
+              <PlayStoreBadge url={playStoreUrl} title={project.title} />
+            </div>
+          ) : (
+            figure(project.cover)
+          );
+        })()}
+      </motion.div>
+      <Reveal>
+        <dl>
+          {Object.entries(project.meta).map(([key, value]) => {
+            const hasValue = Array.isArray(value)
+              ? value.length > 0
+              : Boolean(value);
+            return (
+              hasValue && (
+                <div key={key}>
+                  <dt>{s.meta[key as keyof typeof s.meta]}</dt>
+                  <dd>{Array.isArray(value) ? value.join(", ") : value}</dd>
+                </div>
+              )
+            );
+          })}
+        </dl>
+      </Reveal>
       {project.links?.map((l) => (
         <a key={l.url} href={l.url}>
           {l.label}
@@ -422,17 +572,21 @@ function ProjectBody({ project }: { project: Project }) {
         </a>
       ))}
       {project.blocks.map((block, i) => (
-        <div className="block" key={i}>
+        <Reveal className="block" key={i}>
           {render(block)}
-        </div>
+        </Reveal>
       ))}
-      <a
-        className="next"
-        href={next === project ? "/#projects" : "/projects/" + next.slug + "/"}
-      >
-        {next === project ? s.back : s.next + " · " + next.title}
-        <ArrowRight />
-      </a>
+      <Reveal>
+        <a
+          className="next"
+          href={
+            next === project ? "/#projects" : "/projects/" + next.slug + "/"
+          }
+        >
+          {next === project ? s.back : s.next + " · " + next.title}
+          <ArrowRight />
+        </a>
+      </Reveal>
       {index !== null && (
         <Gallery photos={photos} index={index} close={() => setIndex(null)} />
       )}
@@ -459,7 +613,7 @@ function App() {
     if (hash) document.getElementById(hash.slice(1))?.scrollIntoView();
   }, [hash]);
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <a className="skip" href="#main">
         {s.skip}
       </a>
@@ -472,7 +626,7 @@ function App() {
         </Routes>
       </main>
       <Contact />
-    </>
+    </MotionConfig>
   );
 }
 createRoot(document.getElementById("root")!).render(

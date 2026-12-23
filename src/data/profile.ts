@@ -1,29 +1,32 @@
 export const profile = {
   heading: "Why Hire Me",
-  intro: "[Describe the problems you solve and the teams you work with.]",
+  intro:
+    "I bring 2+ years of UI/UX design experience and a software engineering background — turning complex requirements into crisp, bilingual web and mobile products built to ship.",
   reasons: [
     {
-      title: "[User research]",
-      proof: "[Which user insight changed a design decision?]",
-    },
-    {
-      title: "[Visual craft]",
-      proof: "[Show how a component or design system improved consistency.]",
-    },
-    {
-      title: "[Collaboration]",
+      title: "User research",
       proof:
-        "[Describe a trade-off you resolved with engineering and product.]",
+        "Before pushing pixels, I dig into user needs and competitor flows — turning insights into wireframes and Figma prototypes that cut down design revisions.",
+    },
+    {
+      title: "Visual craft",
+      proof:
+        "Clean spacing, sharp typography, and reusable design systems across e-commerce, insurance, and ride-hailing apps — including polished Burmese and English layouts.",
+    },
+    {
+      title: "Collaboration",
+      proof:
+        "I speak both design and code. From turning BRD and FSD specs into clear screens with PMOs to building UI alongside developers in HTML, CSS, and React, handoffs stay smooth.",
     },
   ],
   skillsTitle: "Skills & Tools",
   skills: [
-    "[Figma]",
-    "[FigJam]",
-    "[Prototyping]",
-    "[User research]",
-    "[Design systems]",
-    "[Usability testing]",
+    "Figma",
+    "FigJam",
+    "Prototyping",
+    "User research",
+    "Design systems",
+    "Usability testing",
   ],
   experience: "Work Experience",
   jobs: [

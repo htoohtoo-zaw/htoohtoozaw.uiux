@@ -1,21 +1,22 @@
 export const site = {
-  name: "[Htoo Htoo Zaw]",
+  name: "Htoo Htoo Zaw",
   role: "UI/UX Designer",
-  headline: "[I design digital products that feel effortless.]",
+  headline: "I design digital products that feel effortless.",
   intro:
-    "[I turn complex workflows into simple, accessible experiences for people on the web and mobile.]",
-  cv: "", // Set to /cv.pdf when the file is in public/
-  email: "[Email]",
-  phone: "[Phone]",
-  location: "[Location / time zone]",
-  socials: ["LinkedIn", "Behance", "Dribbble", "Instagram", "GitHub"].map(
-    (label) => ({ label, url: "" }),
-  ),
+    "I turn complex workflows into simple, accessible experiences for people on the web and mobile.",
+  cv: "/assets/aistudio/HtooHtooZaw_UIUX_CV_096ace1e.pdf",
+  email: "zawhtoohtoo072@gmail.com",
+  phone: "+95 9980142838",
+  location: "Yangon, Myanmar (GMT+6:30)",
+  socials: [
+    { label: "LinkedIn", url: "https://www.linkedin.com/in/htoo-htoo-zaw" },
+    { label: "Behance", url: "https://www.behance.net/htoohtoozaw/" },
+  ],
   copy: "Copy email",
   copied: "Copied!",
   failed: "Select the email to copy it manually.",
   top: "Back to top",
-  credit: "[Designed and built by me.]",
+  credit: "",
   nav: [
     ["projects", "Projects"],
     ["why-hire-me", "Why Me"],

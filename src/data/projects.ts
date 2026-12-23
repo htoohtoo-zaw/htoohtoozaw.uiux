@@ -21,7 +21,15 @@ export type Block =
   | { type: "stats"; items: { value: string; label: string }[] }
   | { type: "quote"; text: string; author?: string }
   | { type: "list"; ordered?: boolean; items: string[] }
-  | { type: "video"; src: string; poster?: string };
+  | { type: "video"; src: string; poster?: string }
+  | {
+      type: "play-store";
+      url: string;
+      eyebrow?: string;
+      title?: string;
+      description?: string;
+      cta?: string;
+    };
 
 export interface Project {
   slug: string;
@@ -165,16 +173,24 @@ const quickMart: Project = {
   summary:
     "A convenience store app for browsing deals, managing a cart and tracking loyalty points.",
   tags: ["Mobile app", "E-commerce"],
-  year: "[Year]",
+  year: "",
   meta: {
     role: "UI/UX Designer",
-    timeline: "[Timeline]",
-    tools: ["[Tools]"],
+    timeline: "",
+    tools: [],
     platform: "Mobile",
   },
   preview: [discounts, quickMartHome, cart],
   cover: quickMartHome,
   blocks: [
+    {
+      type: "play-store",
+      url: "https://play.google.com/store/apps/details?id=com.hapeye.quickmart&pcampaignid=web_share",
+      eyebrow: "Available on Android",
+      title: "Google Play",
+      description: "QuickMart is live — view or install the app on Google Play.",
+      cta: "Open app",
+    },
     {
       type: "text",
       heading: "From promotions to cart",
@@ -270,7 +286,7 @@ const suSee: Project = {
   featured: true,
   summary:
     "A mobile library for saving posts, videos and articles from different apps and finding them again by topic.",
-  year: "[Year]",
+  year: "",
   tags: ["Mobile app", "Productivity"],
   preview: [
     {
@@ -435,4 +451,180 @@ const suSee: Project = {
   ],
 };
 
-export const projects: Project[] = [quickMart, suSee];
+function hopeScreen(file: string, caption: string, alt: string): Photo {
+  return {
+    src: `/assets/aistudio/${file}.png`,
+    portrait: true,
+    caption,
+    alt,
+  };
+}
+
+const hopeHome = hopeScreen(
+  "Home___iPhone_16_Pro_Max_8e264a6f",
+  "Home",
+  "HOPE Gateway home screen with promo carousel, category tabs, search bar, and new arrival cards",
+);
+const hopeCategory = hopeScreen(
+  "Category___iPhone_16_Pro_Max_3dea11f8",
+  "Categories",
+  "Category grid featuring Beauty Product, Living Product, Real Estate, and Machinery's",
+);
+const hopeDetails = hopeScreen(
+  "Product_Details___iPhone_16_Pro_Max_1a7e5f0d",
+  "Product details",
+  "Product details screen with image carousel, in-stock badge, MMK price, quantity selector, and Add to Cart button",
+);
+
+const hopeGateway: Project = {
+  slug: "hope-gateway",
+  title: "HOPE Gateway",
+  featured: true,
+  summary:
+    "A multi-category e-commerce app for browsing Beauty, Living, Real Estate, and Machinery products, tracking promotions, redeeming points, and managing orders.",
+  tags: ["Mobile app", "E-commerce"],
+  year: "",
+  meta: {
+    role: "UI/UX Designer",
+    timeline: "",
+    tools: ["Figma"],
+    platform: "Mobile",
+  },
+  preview: [hopeCategory, hopeHome, hopeDetails],
+  cover: hopeHome,
+  blocks: [
+    {
+      type: "play-store",
+      url: "https://play.google.com/store/apps/details?id=com.hope.gateway&pcampaignid=web_share",
+      eyebrow: "Available on Android",
+      title: "Google Play",
+      description:
+        "HOPE Gateway is live — view or install the app on Google Play.",
+      cta: "Open app",
+    },
+    {
+      type: "text",
+      heading: "Discovery and shopping",
+      body: "The storefront organizes Beauty, Living, Real Estate, and Machinery products into clear category cards, filterable new arrivals, and expandable brand subcategories.",
+    },
+    {
+      type: "image-grid",
+      columns: 3,
+      images: [
+        hopeScreen(
+          "New_Arrivals___iPhone_16_Pro_Max_112dba93",
+          "New arrivals",
+          "Two-column new arrivals grid with category tabs, search, wishlist hearts, and MMK prices",
+        ),
+        hopeCategory,
+        hopeScreen(
+          "Beauty_subcategories___iPhone_16_Pro_Max_2e2e7a4e",
+          "Beauty subcategories",
+          "Kanebo beauty subcategories with Skin Care and Cosmetics tabs and expandable dropdown menus",
+        ),
+      ],
+    },
+    {
+      type: "text",
+      heading: "Search and brand browsing",
+      body: "Keyword search handles both matched product grids and a friendly empty state when no items match. Living Product groups furniture collections by brand.",
+    },
+    {
+      type: "image-grid",
+      columns: 3,
+      images: [
+        hopeScreen(
+          "Search_results___iPhone_16_Pro_Max_0fbe7785",
+          "Search results",
+          "Search results for Sofa showing two matching products in a two-column grid",
+        ),
+        hopeScreen(
+          "Search_empty_state___iPhone_16_Pro_Max_1fbcf191",
+          "Search empty state",
+          "Empty search state with an empty-box illustration and message for unmatched queries",
+        ),
+        hopeScreen(
+          "Living_Product___iPhone_16_Pro_Max_b94e5618",
+          "Living brands",
+          "Two-by-two Living Product brand grid featuring Lotus, NATUZZI, ELLE DECOR, and La-Z-boy",
+        ),
+      ],
+    },
+    {
+      type: "text",
+      heading: "Store feed and notifications",
+      body: "The newsfeed pairs Burmese promotional announcements with product photography and comments, while the notification center gathers seasonal sale alerts with read and clear actions.",
+    },
+    {
+      type: "image-grid",
+      columns: 2,
+      images: [
+        hopeScreen(
+          "News_feed___iPhone_16_Pro_Max_2d33263f",
+          "Newsfeed",
+          "Store newsfeed with Burmese promotional announcements, a four-photo product grid, and comments",
+        ),
+        hopeScreen(
+          "Notification___iPhone_16_Pro_Max_1f22b284",
+          "Notifications",
+          "Notification center listing seasonal promotions with mark all as read and clear all controls",
+        ),
+      ],
+    },
+    {
+      type: "text",
+      heading: "Product details, cart and orders",
+      body: "Product pages highlight remaining stock and MMK pricing. The cart supports quantity updates and loyalty point redemption, while order history records KBZ Pay payment slips and delivery details.",
+    },
+    {
+      type: "image-grid",
+      columns: 3,
+      images: [
+        hopeDetails,
+        hopeScreen(
+          "Cart___iPhone_16_Pro_Max_b27daeef",
+          "Shopping cart",
+          "Cart displaying item quantity controls, earned points, use points checkbox, and grand total in MMK",
+        ),
+        hopeScreen(
+          "Order_History___iPhone_16_Pro_Max_9766995e",
+          "Order history",
+          "Completed order detail view with order ID, KBZ Pay payment slip preview, delivery info, and total",
+        ),
+      ],
+    },
+    {
+      type: "text",
+      heading: "Wireframes",
+      body: "Low-fidelity wireframes established the brand grid layout, product detail hierarchy, cart point calculations, and order summary structure before applying the final visual style.",
+    },
+    {
+      type: "image-grid",
+      columns: 2,
+      images: [
+        hopeScreen(
+          "Living_Product___Wireframe_7b6f44d6",
+          "Living brands wireframe",
+          "Low-fidelity wireframe of the two-by-two Living Product brand grid",
+        ),
+        hopeScreen(
+          "Product_Details___Wireframe_c003b729",
+          "Product details wireframe",
+          "Low-fidelity wireframe for the product carousel, stock badge, description, and Add to Cart bar",
+        ),
+        hopeScreen(
+          "Cart___Wireframe_e49b4d8b",
+          "Cart wireframe",
+          "Low-fidelity wireframe showing cart item controls, earned points, point usage checkbox, and grand total",
+        ),
+        hopeScreen(
+          "Order_History___Wireframe_439c3f11",
+          "Order history wireframe",
+          "Low-fidelity wireframe of the completed order breakdown, payment slip link, and customer details",
+        ),
+      ],
+    },
+  ],
+};
+
+export const projects: Project[] = [quickMart, suSee, hopeGateway];
